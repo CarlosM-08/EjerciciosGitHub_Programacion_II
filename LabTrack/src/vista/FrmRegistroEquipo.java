@@ -5,13 +5,14 @@
 package vista;
 
 import javax.swing.JOptionPane;
+import modelo.Equipo;
 
 /**
  *
  * @author cmu08_12mttuz
  */
 public class FrmRegistroEquipo extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRegistroEquipo.class.getName());
 
     /**
@@ -164,6 +165,7 @@ public class FrmRegistroEquipo extends javax.swing.JFrame {
         jbRegistrar.addActionListener(this::jbRegistrarActionPerformed);
 
         jbVerTabla.setText("Ver Tabla");
+        jbVerTabla.addActionListener(this::jbVerTablaActionPerformed);
 
         jbLimpiar.setText("Limpiar");
 
@@ -248,22 +250,57 @@ public class FrmRegistroEquipo extends javax.swing.JFrame {
     private void jbRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbRegistrarActionPerformed
         // TODO add your handling code here:
 
-        String cosigo = jtfCodigo.getText().toUpperCase();
+        String codigo = jtfCodigo.getText().toUpperCase();
         String nombre = jtfNombre.getText();
-        String precioSTR = jtfPrecio.getText();        
+        String precioSTR = jtfPrecio.getText();
 
-        if (cosigo.isEmpty() || nombre.isEmpty() || precioSTR.isEmpty()) {
+        if (codigo.isEmpty() || nombre.isEmpty() || precioSTR.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Campos Obligatorios", "Validacion", JOptionPane.WARNING_MESSAGE);
 
         }//Fin del if
 
         try {
             double precio = Double.parseDouble(precioSTR);
-        } catch (Exception e) {
+            String categoria = "";
 
-        }
+            if (jrbHardware.isSelected()) {
+                categoria = "Hardware";
+            } else if (jrbRedes.isSelected()) {
+                categoria = "Redes";
+            } else {
+                categoria = "Sensores";
+            }
+
+            Equipo nuevo = new Equipo(codigo, nombre, precio, jcbGarantia.isSelected(), jcbCalibracion.isSelected(), categoria);
+            Equipo.agregarEquipo(nuevo);
+
+            limpiarCampos();
+            JOptionPane.showMessageDialog(this, "Equipo registrado correctamente", "Registro", JOptionPane.INFORMATION_MESSAGE);
+
+        }//Fin try
+        catch (Exception e) {
+        }//Fin catch        
+        
     }//GEN-LAST:event_jbRegistrarActionPerformed
 
+    private void jbVerTablaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbVerTablaActionPerformed
+        // TODO add your handling code here:
+        
+        new FrmTablaEquipos().setVisible(true);
+    }//GEN-LAST:event_jbVerTablaActionPerformed
+    
+    private void limpiarCampos(){
+        jtfCodigo.setText("");
+        jtfNombre.setText("");
+        jtfPrecio.setText("");
+        jrbHardware.setSelected(true);
+        jcbGarantia.setSelected(false);
+        jcbCalibracion.setSelected(false);
+        
+        jtfCodigo.requestFocus();          
+    }
+    
+    
     /**
      * @param args the command line arguments
      */

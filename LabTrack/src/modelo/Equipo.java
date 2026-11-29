@@ -4,11 +4,16 @@
  */
 package modelo;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author cmu08_12mttuz
  */
 public class Equipo {
+
+    public static ArrayList<Equipo> listaEquipos = new ArrayList<>();
+    
     private String codigo;
     private String nombre;
     private double precio;
@@ -16,23 +21,23 @@ public class Equipo {
     private boolean calibracion;
     private String categoria;
     
-    public Equipo(String codigo, String nombre, double precio, boolean garantia, boolean calibracion, String categoria){
-    this.codigo = codigo;
-    this.nombre = nombre;
-    this.precio = precio;
-    this.garantia = garantia;
-    this.calibracion = calibracion;
-    this.categoria = categoria;
+    public Equipo(String codigo, String nombre, double precio, boolean garantia, boolean calibracion, String categoria) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.garantia = garantia;
+        this.calibracion = calibracion;
+        this.categoria = categoria;
     }
-
+    
     public String getCodigo() {
         return codigo;
     }
-
+    
     public String getNombre() {
         return nombre;
     }
-
+    
     public double getPrecio() {
         return precio;
     }
@@ -46,15 +51,15 @@ public class Equipo {
         }
         return precioFinal;
     }
-
+    
     public boolean isGarantia() {
         return garantia;
     }
-
+    
     public boolean isCalibracion() {
         return calibracion;
     }
-
+    
     public String getCategoria() {
         return categoria;
     }
@@ -70,8 +75,8 @@ public class Equipo {
         };
     }//Fin de Objeto
     
-    
-    
-    
+    public static void agregarEquipo(Equipo eq) {
+        listaEquipos.add(eq);
+    }
     
 }//Fin de Class Equipo

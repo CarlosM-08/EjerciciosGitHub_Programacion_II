@@ -4,11 +4,19 @@
  */
 package vista;
 
+import javax.swing.JFrame;
+import javax.swing.table.DefaultTableModel;
+import modelo.Equipo;
+
+
 /**
  *
  * @author cmu08_12mttuz
  */
 public class FrmTablaEquipos extends javax.swing.JFrame {
+    
+    private DefaultTableModel modeloTabla;
+    
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmTablaEquipos.class.getName());
 
@@ -17,6 +25,33 @@ public class FrmTablaEquipos extends javax.swing.JFrame {
      */
     public FrmTablaEquipos() {
         initComponents();
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        
+        String[] columnas = {"Codigo", "Nombre", "Categoria", "Garantia", "Calibracion", "Precio"};
+        
+        modeloTabla = new DefaultTableModel(columnas,0);
+        jtEquipos.setModel(modeloTabla);
+        cargarTabla();
+    }//Fin Constructor
+    
+    private void cargarTabla(){
+        modeloTabla.setRowCount(0);
+        double total = 0;
+        int mostrados = 0;
+        String buscar = jtfBuscar.getText().toLowerCase();
+        
+        for(Equipo eq: Equipo.listaEquipos){
+            boolean match = buscar.isEmpty()||eq.getCodigo().toLowerCase().contains(buscar)||
+                                              eq.getNombre().toLowerCase().contains(buscar)||
+                                              eq.getCategoria().toLowerCase().contains(buscar);
+            
+            if(match){
+                modeloTabla.addRow(eq.toObjectArray());
+                total += eq.getPrecioFinal();
+                mostrados++;
+            }
+        }
     }
 
     /**
@@ -61,6 +96,7 @@ public class FrmTablaEquipos extends javax.swing.JFrame {
         jbEliminar.setText("Eliminar");
 
         jbCerrar.setText("Cerrar");
+        jbCerrar.addActionListener(this::jbCerrarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -102,6 +138,11 @@ public class FrmTablaEquipos extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jbCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCerrarActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_jbCerrarActionPerformed
 
     /**
      * @param args the command line arguments
