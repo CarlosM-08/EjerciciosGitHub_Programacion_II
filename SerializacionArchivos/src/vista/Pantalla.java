@@ -282,7 +282,8 @@ public class Pantalla extends javax.swing.JFrame {
     private void jbCargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCargarActionPerformed
         // TODO add your handling code here:       
 
-        File archivo = new File(RUTA_ARCHIVO);        
+        File archivo = new File(RUTA_ARCHIVO); 
+        System.out.println("Buscando archivo en: " + archivo.getAbsolutePath());
 
         try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(RUTA_ARCHIVO))) {
             // Deserializa los bytes y reconstruye el ArrayList<Producto>
