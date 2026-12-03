@@ -164,9 +164,6 @@
         <Component class="javax.swing.JTextField" name="jtfNombre">
         </Component>
         <Component class="javax.swing.JTextField" name="jtfPrecio">
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jtfPrecioActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JTextField" name="jtfCantidad">
         </Component>
@@ -190,6 +187,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Cargar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jbCargarActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

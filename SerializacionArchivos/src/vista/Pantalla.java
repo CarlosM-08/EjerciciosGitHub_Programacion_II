@@ -4,12 +4,15 @@
  */
 package vista;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Producto;
+import java.io.FileInputStream;
+import java.io.ObjectInputStream;
 
 /**
  *
@@ -29,6 +32,7 @@ public class Pantalla extends javax.swing.JFrame {
      */
     public Pantalla() {
         initComponents();
+        jbCargar.addActionListener(this::jbCargarActionPerformed);
         this.setLocationRelativeTo(null);
         listaProductos = new ArrayList<>();
         configurarTabla();        
@@ -98,8 +102,6 @@ public class Pantalla extends javax.swing.JFrame {
 
         jLabel4.setText("Cantidad");
 
-        jtfPrecio.addActionListener(this::jtfPrecioActionPerformed);
-
         jbAgregar.setText("Agregar");
         jbAgregar.addActionListener(this::jbAgregarActionPerformed);
 
@@ -107,6 +109,7 @@ public class Pantalla extends javax.swing.JFrame {
         jbGuardar.addActionListener(this::jbGuardarActionPerformed);
 
         jbCargar.setText("Cargar");
+        jbCargar.addActionListener(this::jbCargarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -236,10 +239,6 @@ public class Pantalla extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jtfPrecioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtfPrecioActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jtfPrecioActionPerformed
-
     private void jbAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbAgregarActionPerformed
         // TODO add your handling code here:
         String codigo = jtfCodigo.getText();
@@ -280,6 +279,22 @@ public class Pantalla extends javax.swing.JFrame {
                                                 JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_jbGuardarActionPerformed
+    
+    private void jbCargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCargarActionPerformed
+        // TODO add your handling code here:       
+
+        File archivo = new File(RUTA_ARCHIVO);        
+
+        try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(RUTA_ARCHIVO))) {
+            // Deserializa los bytes y reconstruye el ArrayList<Producto>
+            listaProductos = (ArrayList<Producto>) entrada.readObject();
+            actualizarTabla();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al leer el archivo binario: " + e.getMessage(),
+                    "Error de Lectura", JOptionPane.ERROR_MESSAGE);
+        }
+    
+    }//GEN-LAST:event_jbCargarActionPerformed
 
     /**
      * @param args the command line arguments
