@@ -31,8 +31,7 @@ public class Pantalla extends javax.swing.JFrame {
      * Creates new form Pantalla
      */
     public Pantalla() {
-        initComponents();
-        jbCargar.addActionListener(this::jbCargarActionPerformed);
+        initComponents();        
         this.setLocationRelativeTo(null);
         listaProductos = new ArrayList<>();
         configurarTabla();        
